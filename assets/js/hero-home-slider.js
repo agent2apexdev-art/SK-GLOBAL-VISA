@@ -53,6 +53,9 @@
     image.alt = slideImages[0].alt;
     image.removeAttribute("srcset");
     image.setAttribute("loading", "eager");
+    image.style.opacity = "1";
+    image.style.zIndex = "1";
+    image.style.animation = "none";
 
     var currentImage = image;
     var currentIndex = 0;
@@ -143,6 +146,8 @@
       incoming.style.transition = "none";
       incoming.style.opacity = "0";
       incoming.style.zIndex = "2";
+      incoming.style.animation = "none";
+      incoming.style.transform = "none";
 
       var started = false;
       function failToLoad() {
@@ -177,17 +182,22 @@
         }
 
         currentImage.style.zIndex = "1";
+        currentImage.style.transition =
+          "opacity " + transitionDuration + "ms cubic-bezier(0.4, 0, 0.2, 1)";
         void incoming.offsetWidth;
-        incoming.style.transition = "";
+        incoming.style.transition =
+          "opacity " + transitionDuration + "ms cubic-bezier(0.4, 0, 0.2, 1)";
 
         targetWindow.requestAnimationFrame(function () {
           incoming.style.opacity = "1";
+          currentImage.style.opacity = "0";
         });
 
         transitionTimer = targetWindow.setTimeout(function () {
           currentImage.remove();
           incoming.style.opacity = "1";
           incoming.style.zIndex = "";
+          incoming.style.transition = "";
           incoming.removeAttribute("aria-hidden");
           currentImage = incoming;
           currentIndex = nextIndex;

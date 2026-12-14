@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var countries = ["USA", "UK", "Australia", "Canada", "China", "Malaysia", "Hungary", "Malta", "Cyprus"];
+  var countries = ["USA", "UK", "Australia", "Canada", "China", "Malaysia", "Hungary", "Europe", "Malta", "Cyprus"];
 
   function initializeCountrySelect() {
     var trigger = Array.prototype.find.call(
@@ -29,8 +29,13 @@
 
     select.name = "country";
     select.required = true;
+    var countryOptions = countries.slice();
+    Array.prototype.forEach.call(select.options, function (option) {
+      var value = option.value || option.textContent.trim();
+      if (value && countryOptions.indexOf(value) === -1) countryOptions.push(value);
+    });
     select.innerHTML = '<option value="">Select a country</option>';
-    countries.forEach(function (country) {
+    countryOptions.forEach(function (country) {
       var option = document.createElement("option");
       option.value = country;
       option.textContent = country;
@@ -43,7 +48,7 @@
     list.className = "absolute left-0 right-0 top-full z-50 mt-1 max-h-60 overflow-auto rounded-md border border-[#D9D9D9] bg-white p-1 shadow-lg";
     list.hidden = true;
 
-    var options = countries.map(function (country, index) {
+    var options = countryOptions.map(function (country, index) {
       var option = document.createElement("div");
       option.id = "eligibility-country-option-" + index;
       option.setAttribute("role", "option");
@@ -88,7 +93,7 @@
     }
 
     function choose(index) {
-      var value = countries[index];
+      var value = countryOptions[index];
       select.value = value;
       var text = trigger.querySelector("span");
       if (text) text.textContent = value;

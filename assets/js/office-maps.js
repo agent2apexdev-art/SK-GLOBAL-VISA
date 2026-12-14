@@ -79,8 +79,9 @@
 
     renderMap(activeOffice, true);
 
-    if (targetWindow.ResizeObserver) {
-      var resizeObserver = new targetWindow.ResizeObserver(function () {
+    var mapWindow = wrapper.ownerDocument.defaultView;
+    if (mapWindow && typeof mapWindow.ResizeObserver === "function") {
+      var resizeObserver = new mapWindow.ResizeObserver(function () {
         renderMap(activeOffice, false);
       });
       resizeObserver.observe(wrapper);
