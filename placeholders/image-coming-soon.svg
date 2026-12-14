@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Image coming soon">
+  <defs><linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A224B"/><stop offset="1" stop-color="#13315B"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#navy)"/>
+  <rect x="18" y="18" width="1164" height="764" fill="none" stroke="#A07B47" stroke-width="2"/>
+  <text x="600" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="52" fill="#CDAB6E">Image coming soon</text>
+</svg>
