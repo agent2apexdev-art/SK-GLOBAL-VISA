@@ -1,0 +1,950 @@
+:root {
+  --destination-guide-navy: #13315b;
+  --destination-guide-navy-dark: #0a224b;
+  --destination-guide-navy-soft: #214879;
+  --destination-guide-gold: #a07b47;
+  --destination-guide-gold-light: #cdab6e;
+  --destination-guide-gold-dark: #856336;
+  --destination-guide-header-height: 56px;
+  --destination-guide-chip-height: 64px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.destination-guide-header {
+  max-width: 970px;
+  margin: 0 auto;
+  padding: 48px 16px 28px;
+  text-align: center;
+}
+
+.destination-guide-title {
+  margin: 0;
+  color: var(--destination-guide-navy);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.destination-guide-subtitle {
+  max-width: 760px;
+  margin: 16px auto 0;
+  color: #42526b;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.destination-guide-kicker {
+  margin: 24px 0 12px;
+  color: var(--destination-guide-gold-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.destination-guide-chips {
+  position: sticky;
+  top: var(--destination-guide-header-height);
+  z-index: 40;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  backdrop-filter: blur(12px);
+}
+
+.destination-guide-chips-inner {
+  display: flex;
+  max-width: 970px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.destination-guide-chips-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.destination-guide-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 13px 7px 8px;
+  gap: 8px;
+  color: var(--destination-guide-navy);
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(10, 34, 75, 0.08);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.destination-guide-chip:hover,
+.destination-guide-chip:focus-visible {
+  border-color: var(--destination-guide-gold);
+  color: var(--destination-guide-navy-dark);
+}
+
+.destination-guide-chip.is-active {
+  color: #fff;
+  background: var(--destination-guide-navy);
+  border-color: var(--destination-guide-navy);
+}
+
+.destination-guide-chip-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.destination-guide-chip-icon-wrap {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background: var(--destination-guide-navy);
+  border-radius: 999px;
+}
+
+.destination-guide-chip-icon-wrap .destination-guide-chip-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.destination-guide-chip.is-active .destination-guide-chip-icon-wrap {
+  background: var(--destination-guide-gold-light);
+}
+
+.destination-guide-section {
+  scroll-margin-top: calc(var(--destination-guide-header-height) + var(--destination-guide-chip-height) + 16px);
+  padding: 56px 16px;
+  background: #fff;
+}
+
+.destination-guide-section#guide-why {
+  margin-top: 16px;
+}
+
+.destination-guide-section--light {
+  background: #f8fafc;
+}
+
+.destination-guide-content {
+  max-width: 970px;
+  margin: 0 auto;
+}
+
+.destination-guide-section-title {
+  margin: 0 0 24px;
+  color: var(--destination-guide-navy);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.destination-guide-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(10, 34, 75, 0.06);
+}
+
+.destination-guide-card-title {
+  margin: 0 0 16px;
+  color: var(--destination-guide-navy);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.destination-guide-reasons {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 14px;
+  list-style: none;
+}
+
+.destination-guide-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #42526b;
+  line-height: 1.65;
+}
+
+.destination-guide-reason-circle {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--destination-guide-navy);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.destination-guide-course-pills {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  list-style: none;
+}
+
+.destination-guide-course-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 8px;
+  color: var(--destination-guide-navy);
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.destination-guide-course-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--destination-guide-gold);
+  border-radius: 999px;
+}
+
+.destination-guide-intro {
+  margin: 0 0 24px;
+  color: #42526b;
+  line-height: 1.75;
+}
+
+.destination-guide-grid-2,
+.destination-guide-grid-3 {
+  display: grid;
+  gap: 20px;
+}
+
+.destination-guide-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.destination-guide-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.destination-guide-checklist {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  list-style: none;
+}
+
+.destination-guide-checklist li {
+  position: relative;
+  padding-left: 28px;
+  color: #42526b;
+  line-height: 1.6;
+}
+
+.destination-guide-checklist li::before {
+  content: "";
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--destination-guide-gold-light);
+  border: 2px solid var(--destination-guide-gold-dark);
+  border-radius: 999px;
+}
+
+.destination-guide-notice {
+  margin-top: 20px;
+  padding: 16px 18px;
+  color: var(--destination-guide-navy-dark);
+  background: #f8f1e6;
+  border: 1px solid #d8c4a5;
+  border-left: 4px solid var(--destination-guide-gold);
+  border-radius: 12px;
+  line-height: 1.65;
+}
+
+.destination-guide-score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.destination-guide-score {
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.destination-guide-intake-grid,
+.destination-guide-tuition-grid,
+.destination-guide-university-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.destination-guide-tuition-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.destination-guide-intake-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.destination-guide-intake {
+  width: calc((100% - 36px) / 3);
+  flex: 0 0 calc((100% - 36px) / 3);
+}
+
+.destination-guide-university-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.destination-guide-intake,
+.destination-guide-tuition,
+.destination-guide-university {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.destination-guide-date-pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  color: var(--destination-guide-navy);
+  background: #f8f1e6;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.destination-guide-living {
+  margin-top: 20px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: 16px;
+}
+
+.destination-guide-living-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  gap: 8px;
+}
+
+.destination-guide-living-chip {
+  padding: 8px 12px;
+  color: var(--destination-guide-navy);
+  background: #f8fafc;
+  border: 1px solid #dbe3ec;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.destination-guide-key-figure {
+  padding: 18px;
+  color: var(--destination-guide-navy-dark);
+  background: #f8f1e6;
+  border: 1px solid #d8c4a5;
+  border-radius: 12px;
+}
+
+.destination-guide-university {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.destination-guide-university-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background: var(--destination-guide-navy);
+  border-radius: 10px;
+}
+
+.destination-guide-university-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.destination-guide-work-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  color: #42526b;
+  line-height: 1.75;
+}
+
+.destination-guide-pending {
+  min-height: 1px;
+}
+
+@media (max-width: 767px) {
+  .destination-guide-header {
+    padding: 36px 16px 22px;
+  }
+
+  .destination-guide-title {
+    font-size: 2rem;
+  }
+
+  .destination-guide-chips-inner {
+    padding: 8px 12px;
+  }
+
+  .destination-guide-chip {
+    min-height: 42px;
+  }
+
+  .destination-guide-section {
+    padding: 42px 16px;
+  }
+
+  .destination-guide-grid-2,
+  .destination-guide-grid-3,
+  .destination-guide-score-grid,
+  .destination-guide-intake-grid,
+  .destination-guide-tuition-grid,
+  .destination-guide-university-grid,
+  .destination-guide-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-guide-intake-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .destination-guide-intake {
+    width: auto;
+    flex-basis: auto;
+  }
+
+  .destination-guide-card,
+  .destination-guide-living,
+  .destination-guide-work-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-guide-chip {
+    transition: none;
+  }
+}
+
+/* DEST-STYLE1 */
+.destination-guide-header {
+  max-width: 972px;
+  margin: 0 auto;
+  padding: 52px 16px 34px;
+  border-bottom: 0;
+  background: #fff;
+  text-align: center;
+}
+
+.destination-guide-title {
+  max-width: 900px;
+  margin: 0 auto;
+  color: var(--destination-guide-navy);
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.destination-guide-subtitle {
+  max-width: 760px;
+  margin: 14px auto 0;
+  color: #42526b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.destination-guide-kicker {
+  margin: 22px 0 14px;
+  color: var(--destination-guide-gold-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-align: center;
+}
+
+.destination-guide-chips {
+  position: sticky;
+  top: var(--destination-guide-header-height);
+  z-index: 40;
+  box-shadow: 0 5px 16px rgba(10,34,75,.06);
+  border-top: 1px solid #edf1f5;
+  border-bottom: 1px solid #d9dee8;
+  background: rgba(255,255,255,.98);
+  backdrop-filter: blur(12px);
+}
+
+.destination-guide-chips-inner {
+  max-width: 972px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  gap: 8px;
+  overflow-x: auto;
+  justify-content: center;
+  scrollbar-width: none;
+}
+
+.destination-guide-chips-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.destination-guide-chip {
+  min-height: 44px;
+  padding: 7px 14px 7px 8px;
+  gap: 8px;
+  color: var(--destination-guide-navy);
+  background: #fff;
+  border: 1px solid #d9dee8;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 14px;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.destination-guide-chip:hover,
+.destination-guide-chip:focus-visible {
+  border-color: var(--destination-guide-gold);
+  box-shadow: 0 0 0 3px rgba(160,123,71,.18);
+  transform: translateY(-1px);
+}
+
+.destination-guide-chip-icon-wrap {
+  background: #f8f1e6;
+  color: var(--destination-guide-gold);
+}
+
+.destination-guide-chip-icon-wrap .destination-guide-chip-icon {
+  filter: sepia(1) saturate(1.25) hue-rotate(350deg);
+}
+
+.destination-guide-chip.is-active {
+  color: #fff;
+  background: var(--destination-guide-navy);
+  border-color: var(--destination-guide-navy);
+  box-shadow: 0 4px 12px rgba(19,49,91,.16);
+}
+
+.destination-guide-chip.is-active .destination-guide-chip-icon-wrap {
+  background: transparent;
+  box-shadow: 0 0 8px rgba(255,255,255,.22);
+}
+
+.destination-guide-chip.is-active .destination-guide-chip-icon {
+  filter: grayscale(1) brightness(0) invert(1);
+}
+
+.destination-guide-section {
+  scroll-margin-top: calc(var(--destination-guide-header-height) + var(--destination-guide-chip-height) + 16px);
+  padding: 64px 16px;
+  border: 0;
+}
+
+.destination-guide-content {
+  max-width: 972px;
+  margin: 0 auto;
+}
+
+.destination-guide-section-title {
+  max-width: 972px;
+  margin: 0 auto 28px;
+  color: var(--destination-guide-navy);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.destination-guide-card,
+.destination-guide-living,
+.destination-guide-intake,
+.destination-guide-tuition,
+.destination-guide-university,
+.destination-guide-work-card {
+  border-radius: 16px;
+  border-color: #dfe6ef;
+  box-shadow: 0 8px 24px rgba(10,34,75,.05);
+}
+
+.destination-guide-card {
+  background: #fff;
+}
+
+#guide-why .destination-guide-card {
+  padding: 28px;
+  background: #f8fafc;
+  border: 1px solid #dfe6ef;
+}
+
+#guide-why .destination-guide-reasons {
+  gap: 16px;
+}
+
+#guide-why .destination-guide-reason {
+  align-items: center;
+  color: var(--destination-guide-navy);
+  font-size: 15px;
+}
+
+#guide-why .destination-guide-reason-circle {
+  width: 28px;
+  height: 28px;
+  background: var(--destination-guide-navy);
+  font-size: 13px;
+}
+
+.destination-guide-course-pills {
+  gap: 12px;
+}
+
+.destination-guide-course-pill {
+  padding: 10px 15px;
+  border: 1px solid #d9dee8;
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 999px;
+}
+
+.destination-guide-course-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--destination-guide-gold);
+}
+
+.destination-guide-intro {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  color: #42526b;
+  text-align: center;
+  line-height: 1.75;
+}
+
+#guide-requirements .destination-guide-grid-3 {
+  align-items: stretch;
+  gap: 20px;
+}
+
+#guide-requirements .destination-guide-card {
+  position: relative;
+  min-height: 220px;
+  padding: 24px;
+  background: #fff;
+}
+
+#guide-requirements .destination-guide-grid-3 .destination-guide-card:nth-child(1) {
+  background: #fff;
+}
+
+#guide-requirements .destination-guide-card-title {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin-bottom: 16px;
+  gap: 8px;
+  color: var(--destination-guide-navy);
+  font-size: 16px;
+}
+
+#guide-requirements .destination-guide-card-title::before {
+  content: "✓";
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--destination-guide-gold-dark);
+  background: #f8f1e6;
+  border: 1px solid #d8c4a5;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#guide-requirements .destination-guide-checklist {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px 20px;
+}
+
+#guide-requirements .destination-guide-checklist li {
+  padding-left: 28px;
+  color: #42526b;
+  line-height: 1.6;
+}
+
+#guide-requirements .destination-guide-checklist li::before,
+.destination-guide-checklist li::before {
+  width: 16px;
+  height: 16px;
+  top: .28em;
+  background: #f8f1e6;
+  border: 2px solid var(--destination-guide-gold);
+}
+
+.destination-guide-notice,
+.destination-guide-key-figure {
+  color: var(--destination-guide-navy-dark);
+  background: #fffbeb;
+  border: 1px solid #f5e3a6;
+  border-radius: 12px;
+}
+
+#guide-intakes .destination-guide-intake-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.destination-guide-intake {
+  width: auto;
+  min-height: 176px;
+  flex-basis: auto;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.destination-guide-intake:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(10,34,75,.10);
+}
+
+.destination-guide-date-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  gap: 6px;
+  color: var(--destination-guide-gold-dark);
+  background: #f8f1e6;
+  font-size: 12px;
+}
+
+.destination-guide-tuition-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+.destination-guide-tuition {
+  min-height: 120px;
+  background: #fff;
+  text-align: left;
+}
+
+.destination-guide-living {
+  margin-top: 20px;
+  background: #fff;
+}
+
+.destination-guide-living-chips {
+  gap: 8px;
+}
+
+.destination-guide-living-chip {
+  background: #f1f5f9;
+  border: 1px solid #dbe3ec;
+  border-radius: 999px;
+}
+
+.destination-guide-key-figure {
+  background: #f8f1e6;
+  border: 1px solid #d8c4a5;
+  color: var(--destination-guide-navy-dark);
+}
+
+.destination-guide-university-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.destination-guide-university {
+  min-height: 92px;
+  padding: 16px;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.destination-guide-university:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(10,34,75,.10);
+}
+
+.destination-guide-university-icon {
+  width: 64px;
+  height: 64px;
+  background: #f8f1e6;
+  border-radius: 16px;
+}
+
+.destination-guide-university-icon img {
+  width: 28px;
+  height: 28px;
+  filter: sepia(1) saturate(1.2) hue-rotate(350deg);
+}
+
+.destination-guide-work-card {
+  max-width: 972px;
+  margin: 0 auto;
+  background: #fff;
+  color: #42526b;
+  line-height: 1.75;
+}
+
+main > .overflow-x-clip > section:first-child {
+  min-height: min(760px,100dvh) !important;
+  align-items: flex-end !important;
+}
+
+main > .overflow-x-clip > section:first-child > div.absolute.inset-0:first-child {
+  background: linear-gradient(to right, rgba(10,34,75,.92) 0%, rgba(10,34,75,.68) 38%, rgba(10,34,75,.12) 72%, rgba(10,34,75,.05) 100%) !important;
+}
+
+main > .overflow-x-clip > section:first-child .container {
+  align-items: flex-end !important;
+  min-height: min(760px,100dvh) !important;
+  padding-bottom: 88px !important;
+}
+
+main > .overflow-x-clip > section:first-child .max-w-2xl {
+  max-width: 660px;
+  padding: 0;
+}
+
+main > .overflow-x-clip > section:first-child .reference-hero-heading {
+  max-width: 660px;
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: clamp(44px,4.7vw,64px);
+  line-height: 1.05;
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(0,0,0,.35);
+}
+
+main > .overflow-x-clip > section:first-child .max-w-2xl p {
+  max-width: 660px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.7;
+  text-shadow: 0 2px 12px rgba(0,0,0,.45);
+}
+
+.bg-slate-50.py-8.lg\:py-12 {
+  background: #f8fafc;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.bg-slate-50.py-8.lg\:py-12 > div > div:first-child {
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.bg-slate-50.py-8.lg\:py-12 form,
+.bg-slate-50.py-8.lg\:py-12 form ~ * {
+  max-width: 740px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 16px;
+}
+
+@media (max-width: 767px) {
+  .destination-guide-header {
+    padding: 36px 16px 22px;
+  }
+
+  .destination-guide-title {
+    font-size: 2rem;
+  }
+
+  .destination-guide-chips-inner {
+    justify-content: flex-start;
+  }
+
+  .destination-guide-section {
+    padding: 44px 16px;
+  }
+
+  .destination-guide-section-title {
+    font-size: 28px;
+  }
+
+  #guide-intakes .destination-guide-intake-grid,
+  .destination-guide-tuition-grid,
+  .destination-guide-university-grid,
+  #guide-requirements .destination-guide-grid-3,
+  #guide-requirements .destination-guide-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-guide-university {
+    min-height: 88px;
+  }
+
+  main > .overflow-x-clip > section:first-child,
+  main > .overflow-x-clip > section:first-child .container {
+    min-height: min(620px,100dvh) !important;
+  }
+
+  main > .overflow-x-clip > section:first-child .container {
+    padding: 32px 20px 48px !important;
+  }
+
+  main > .overflow-x-clip > section:first-child .reference-hero-heading {
+    font-size: clamp(38px,11vw,48px);
+  }
+
+  main > .overflow-x-clip > section:first-child .max-w-2xl p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-guide-chip,
+  .destination-guide-intake,
+  .destination-guide-university {
+    transition: none;
+  }
+}

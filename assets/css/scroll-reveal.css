@@ -1,0 +1,19 @@
+.scroll-reveal-pending {
+  opacity: 0;
+  transform: translate3d(var(--scroll-reveal-x, 0px), var(--scroll-reveal-y, 0px), 0);
+  transition: none !important;
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 600ms cubic-bezier(.22, .61, .36, 1),
+    transform 600ms cubic-bezier(.22, .61, .36, 1) !important;
+  transition-delay: var(--scroll-reveal-delay, 0ms) !important;
+}
+
+.scroll-reveal-section {
+  overflow-x: clip;
+}

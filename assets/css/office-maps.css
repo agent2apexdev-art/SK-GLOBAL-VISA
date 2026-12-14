@@ -1,0 +1,45 @@
+#branch-panel > .sk-office-map-home-host {
+  min-height: 320px;
+}
+
+.sk-office-map-home-host,
+.sk-office-map-contact-host {
+  position: relative;
+}
+
+.sk-office-map-wrap {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.sk-office-map-frame {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #a07b47;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(19, 49, 91, 0.16);
+}
+
+@media (min-width: 1024px) {
+  #branch-panel > .sk-office-map-home-host {
+    height: auto;
+    min-height: 320px;
+    border-top: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  #branch-panel > .sk-office-map-home-host {
+    height: 260px;
+    min-height: 260px;
+    border-left: 0;
+  }
+}

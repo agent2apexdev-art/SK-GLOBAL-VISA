@@ -1,0 +1,104 @@
+:root {
+  --service-icon-navy-dark: #0a224b;
+  --service-icon-navy: #214879;
+  --service-icon-gold: #cdab6e;
+}
+
+.service-icon-tile {
+  display: inline-flex;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--service-icon-navy-dark), var(--service-icon-navy));
+  border: 1px solid rgba(205, 171, 110, 0.72);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(10, 34, 75, 0.16);
+}
+
+.service-icon-tile img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(75%)
+    sepia(34%)
+    saturate(650%)
+    hue-rotate(359deg)
+    brightness(90%)
+    contrast(92%);
+}
+
+.service-icon-tile img[src$="scholarship-funding.svg"],
+.service-icon-tile img[src$="visa-passport-check.svg"],
+.service-icon-tile img[src$="expert-advice-bubble.svg"],
+.service-icon-tile img[src$="business-visa-briefcase.svg"],
+.service-icon-tile img[src$="english-test-listening.svg"] {
+  filter: none;
+}
+
+.service-entry-icon-wrap {
+  display: flex;
+  width: 76px;
+  flex: 0 0 76px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.service-entry-icon-wrap .service-icon-tile {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0;
+}
+
+.service-entry-number {
+  display: inline-flex;
+  min-width: 36px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #a07b47;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.service-entry-description {
+  margin-top: 8px;
+  color: #42526b;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+@media (max-width: 767px) {
+  .service-icon-tile {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 16px;
+  }
+
+  .service-icon-tile img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .service-entry-icon-wrap {
+    width: 68px;
+    flex-basis: 68px;
+  }
+
+  .service-entry-icon-wrap .service-icon-tile {
+    width: 60px;
+    height: 60px;
+  }
+}
